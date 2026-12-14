@@ -59,8 +59,16 @@ def main():
                "answer": r["answer"], "n_tool_calls": len(r["trace"])}
 
         if exp.get("clarify"):
-            rec["pass"] = r["status"] == "clarify"
-            rec["errors"] = [] if rec["pass"] else ["应该追问位置，但直接搜索了"]
+            # 追问有两种形式：调用 ask_clarification 工具，或不检索、直接用问句反问用户
+            ans = r["answer"] or ""
+            asked = r["status"] == "clarify" or (r["status"] == "answer" and ("？" in ans or "?" in ans))
+            rec["pass"] = not searches and asked
+            if rec["pass"]:
+                rec["errors"] = []
+            elif searches:
+                rec["errors"] = ["应该追问位置，但直接搜索了"]
+            else:
+                rec["errors"] = ["没有检索，但也没有向用户追问"]
             rec["slot_correct"], rec["slot_total"] = 0, 0
         elif not searches:
             rec["pass"] = False

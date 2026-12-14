@@ -71,7 +71,7 @@ TOOL_FUNCS = {
 TOOL_SCHEMAS = [
     {"type": "function", "function": {
         "name": "search_hotels",
-        "description": "排序，默认不填。只有用户明确要求时才填：'最便宜/从低到高'->price_asc，'最贵'->price_desc，'最近/按距离'->distance，'评分最高/口碑最好'->rating。'附近''旁边'只表示地点，不代表按距离排序",
+        "description": "在上海酒店库中按条件检索酒店。只填写用户明确表达或可直接推断的条件，不要自己添加用户没提的条件。",
         "parameters": {"type": "object", "properties": {
             "district": {"type": "string", "enum": DISTRICTS, "description": "行政区。用户说的是具体地标时用 landmark，不要两个都填"},
             "landmark": {"type": "string", "enum": LANDMARKS, "description": "地标，例如'南京路'对应'南京路步行街'，'虹桥站/高铁站'对应'虹桥火车站'"},
@@ -80,8 +80,8 @@ TOOL_SCHEMAS = [
             "min_rating": {"type": "number", "description": "最低评分（满分5）"},
             "min_star": {"type": "integer", "description": "最低星级 2-5。'四星以上'取4"},
             "tags": {"type": "array", "items": {"type": "string", "enum": TAGS},
-                     "description": "设施/特色标签。带娃->亲子；带猫狗->宠物友好；看黄浦江->江景；自驾停车->免费停车；开会/办公->商务"},
-            "sort_by": {"type": "string", "enum": list(SORTS), "description": "排序：rating 评分优先(默认)/price_asc 便宜优先/price_desc 贵的优先/distance 离地标最近"},
+                     "description": "设施/特色标签。带娃->亲子；带猫狗->宠物友好；看黄浦江->江景；自驾停车->免费停车；用户原话出现'商务'或提到开会/办公->商务；只说'出差'而没有这些词时不加商务"},
+            "sort_by": {"type": "string", "enum": list(SORTS), "description": "排序，默认不填。只有用户明确要求时才填：'最便宜/从低到高'->price_asc，'最贵'->price_desc，'最近/按距离'->distance，'评分最高/口碑最好'->rating。'附近''旁边'只表示地点，不代表按距离排序"},
             "limit": {"type": "integer", "description": "返回数量，默认5，最多10"},
         }},
     }},

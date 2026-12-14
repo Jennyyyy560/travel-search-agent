@@ -69,6 +69,12 @@ class TravelSearchAgent:
                     args = {}
                 step = {"tool": name, "args": args}
 
+                # 代码兜底：没有位置信息的搜索，直接转为追问用户
+                if name == "search_hotels" and not (args.get("district") or args.get("landmark")):
+                    name = "ask_clarification"
+                    args = {"question": "请问您想住在上海哪个区域或地标附近？比如外滩、陆家嘴、迪士尼、虹桥火车站。"}
+                    step = {"tool": name, "args": args, "converted_from": "search_hotels"}
+
                 if name == "ask_clarification":
                     question = args.get("question", "请问您想住在哪个区域？")
                     if on_clarify is None:
@@ -79,8 +85,6 @@ class TravelSearchAgent:
                         return {"status": "clarify", "answer": question, "trace": trace,
                                 "latency": round(time.time() - start, 2)}
                     result = {"user_answer": on_clarify(question)}                        
-                elif name == "search_hotels" and not (args.get("district") or args.get("landmark")):
-                    result = {"error": "缺少位置信息，不能检索。请调用 ask_clarification 询问用户想住哪个区域或地标。"}
                 elif name in TOOL_FUNCS:
                     try:
                         result = TOOL_FUNCS[name](**args)

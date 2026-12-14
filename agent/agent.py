@@ -78,7 +78,9 @@ class TravelSearchAgent:
                                               "content": "（等待用户回答）"})
                         return {"status": "clarify", "answer": question, "trace": trace,
                                 "latency": round(time.time() - start, 2)}
-                    result = {"user_answer": on_clarify(question)}
+                    result = {"user_answer": on_clarify(question)}                        
+                elif name == "search_hotels" and not (args.get("district") or args.get("landmark")):
+                    result = {"error": "缺少位置信息，不能检索。请调用 ask_clarification 询问用户想住哪个区域或地标。"}
                 elif name in TOOL_FUNCS:
                     try:
                         result = TOOL_FUNCS[name](**args)

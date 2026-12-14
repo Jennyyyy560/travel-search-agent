@@ -1,0 +1,1562 @@
+[
+ {
+  "id": 1,
+  "category": "simple",
+  "query": "外滩附近500以内带早餐的酒店",
+  "expected": {
+   "landmark": "外滩",
+   "max_price": 500,
+   "tags": [
+    "含早餐"
+   ]
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "外滩",
+     "max_price": 500,
+     "tags": [
+      "含早餐"
+     ]
+    },
+    "total_matched": 7,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND price <= ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 3.68,
+  "answer": "外滩附近、500元以内、含早餐的酒店，为你推荐以下 3 家：\n\n**1. 听澜外滩酒店** — ¥375/晚，评分 4.5\n- 距外滩 1.6 公里，3 星\n- 含早餐，另有健身房、江景、近地铁\n- 推荐理由：价格最低、评分最高，还带江景和健身房，性价比最优\n\n**2. 拾光外滩酒店** — ¥414/晚，评分 4.2\n- 距外滩 0.4 公里，3 星\n- 含早餐，带江景\n- 推荐理由：离外滩最近，步行即可到达，适合想随时逛外滩的行程\n\n**3. 澜庭外滩酒店** — ¥390/晚，评分 4.1\n- 距外滩 0.7 公里，3 星\n- 含早餐，另有健身房、近地铁\n- 推荐理由：距离近、价格实惠，出行方便\n\n如果更看重离外滩的距离，选拾光；更看重评分和设施，选听澜。需要我帮你对比这几家的详细设施吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 3,
+  "slot_total": 3,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 2,
+  "category": "simple",
+  "query": "陆家嘴评分4.5以上的酒店",
+  "expected": {
+   "landmark": "陆家嘴",
+   "min_rating": 4.5
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "陆家嘴",
+     "min_rating": 4.5
+    },
+    "total_matched": 6,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND rating >= ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 3.17,
+  "answer": "陆家嘴评分 4.5 以上的酒店，为你推荐这 3 家：\n\n**1. 栖云陆家嘴国际酒店** ⭐⭐⭐⭐⭐\n- 价格：¥1512/晚 ｜ 评分：4.8（1556 条评价）\n- 距离陆家嘴：2.4 km\n- 亮点：评分最高的一家，配泳池、商务设施、近地铁\n\n**2. 遇见陆家嘴臻选酒店** ⭐⭐⭐⭐\n- 价格：¥864/晚 ｜ 评分：4.6（2049 条评价）\n- 距离陆家嘴：0.7 km\n- 亮点：离陆家嘴最近、价格最实惠，含早餐、近地铁\n\n**3. 望舒陆家嘴大酒店** ⭐⭐⭐⭐⭐\n- 价格：¥1542/晚 ｜ 评分：4.6（2757 条评价）\n- 距离陆家嘴：1.5 km\n- 亮点：五星级，含早餐、免费停车、健身房\n\n如果更看重性价比和步行距离，选「遇见陆家嘴臻选酒店」；想要口碑最好就选「栖云陆家嘴国际酒店」。需要我帮你对比这几家的详细设施吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 3,
+  "category": "simple",
+  "query": "静安区300到600的酒店",
+  "expected": {
+   "district": "静安",
+   "min_price": 300,
+   "max_price": 600
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "district": "静安",
+     "min_price": 300,
+     "max_price": 600
+    },
+    "total_matched": 6,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND district = ? AND price >= ? AND price <= ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 3.69,
+  "answer": "静安区 300–600 元价位共找到 6 家，为你推荐以下 3 家：\n\n**1. 澜庭静安寺臻选酒店** — ¥549/晚\n- 评分 4.5（3421 条评价）｜距静安寺 2.4 km｜4 星\n- 理由：本价位段评分最高、星级最高，带近地铁标签，预算内品质最优选。\n\n**2. 星澜静安寺便捷酒店** — ¥331/晚\n- 评分 4.4（4324 条评价）｜距静安寺 0.5 km｜2 星\n- 理由：离静安寺最近之一，价格低，带亲子、免费停车标签，性价比高。\n\n**3. 遇见静安寺精选酒店** — ¥333/晚\n- 评分 4.4（1874 条评价）｜距静安寺 2.6 km｜3 星\n- 理由：3 星、评分 4.4，配健身房和商务设施，适合出差办公。\n\n补充：另有拾光静安寺便捷酒店（¥324，4.2 分，含早餐/宠物友好/近地铁）和望舒静安寺便捷酒店（¥350，3.7 分，含早餐/近地铁）也在预算内，如需含早餐或可带宠物可考虑。需要我对比其中几家吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 3,
+  "slot_total": 3,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 4,
+  "category": "simple",
+  "query": "徐家汇有健身房的酒店",
+  "expected": {
+   "landmark": "徐家汇",
+   "tags": [
+    "健身房"
+   ]
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "徐家汇",
+     "tags": [
+      "健身房"
+     ]
+    },
+    "total_matched": 10,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 3.29,
+  "answer": "徐家汇附近带健身房的酒店，为你推荐这 3 家：\n\n**1. 枫丹徐家汇国际酒店** ⭐5星\n- 价格：¥1966/晚｜评分：4.8（1842条评价）\n- 距离徐家汇：0.4 km\n- 理由：评分最高、离徐家汇最近，带健身房，还提供免费停车\n\n**2. 栖云徐家汇精选酒店** ⭐3星\n- 价格：¥252/晚｜评分：4.7（145条评价）\n- 距离徐家汇：2.2 km\n- 理由：性价比很高，除健身房外还有泳池、近地铁，适合商务出行\n\n**3. 澜庭徐家汇国际酒店** ⭐5星\n- 价格：¥1131/晚｜评分：4.7（131条评价）\n- 距离徐家汇：2.0 km\n- 理由：五星品质，含早餐、健身房、近地铁，价格比同档五星更友好\n\n如果预算有限，栖云那家最划算；想住得近又舒适，选枫丹国际。需要我帮你对比某几家的详细设施吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 5,
+  "category": "simple",
+  "query": "人民广场附近最便宜的酒店",
+  "expected": {
+   "landmark": "人民广场",
+   "sort_by": "price_asc"
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "人民广场",
+     "sort_by": "price_asc"
+    },
+    "total_matched": 21,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? ORDER BY price ASC LIMIT 5"
+   }
+  ],
+  "latency": 2.79,
+  "answer": "按价格从低到高，人民广场附近最便宜的三家：\n\n1. **海棠人民广场快捷酒店** — ¥168/晚，评分 4.1，距人民广场 2.7km，2星，近地铁。价格最低，性价比高。\n2. **青禾人民广场便捷酒店** — ¥223/晚，评分 4.1，距人民广场 1.4km，2星，带亲子、免费停车、健身房、近地铁。\n3. **枫丹人民广场快捷酒店** — ¥224/晚，评分 4.4，距人民广场 2.9km，2星，近地铁。评分在这几家里最高。\n\n如果只看价格，选海棠（¥168）；如果想离人民广场近一点，青禾（1.4km）更合适。",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 6,
+  "category": "simple",
+  "query": "豫园旁边四星以上的酒店",
+  "expected": {
+   "landmark": "豫园",
+   "min_star": 4
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "豫园",
+     "min_star": 4
+    },
+    "total_matched": 11,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND star >= ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 3.18,
+  "answer": "豫园附近四星以上的酒店，为你推荐这 3 家：\n\n**1. 望舒豫园臻选酒店** ⭐4星\n- 价格：¥780/晚 ｜ 评分：4.8（589条评价）\n- 距离豫园：0.5km，步行可达\n- 理由：离豫园最近、评分最高，含早餐、近地铁，还支持宠物友好\n\n**2. 拾光豫园花园酒店** ⭐4星\n- 价格：¥660/晚 ｜ 评分：4.7（1938条评价）\n- 距离豫园：2.5km\n- 理由：性价比高，设施最全——含早餐、亲子、健身房、商务、近地铁、宠物友好，适合带娃或出差\n\n**3. 半山豫园大酒店** ⭐5星\n- 价格：¥2220/晚 ｜ 评分：4.7（1584条评价）\n- 距离豫园：1.3km\n- 理由：唯一的五星选择，有泳池和健身房，适合想住得更舒适一些\n\n如果预算有限，**遇见豫园臻选酒店**（4星，¥511，评分4.5，2.0km）也是不错的选择。需要我帮你对比其中几家吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 7,
+  "category": "simple",
+  "query": "浦东机场附近能接送机的酒店",
+  "expected": {
+   "landmark": "浦东机场",
+   "tags": [
+    "接送机"
+   ]
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "浦东机场",
+     "tags": [
+      "接送机"
+     ]
+    },
+    "total_matched": 15,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 3.3,
+  "answer": "浦东机场附近提供接送机服务的酒店，为你推荐以下 3 家：\n\n**1. 云舍浦东机场国际酒店**（5星）\n- 价格：¥1041/晚 ｜ 评分：4.9（3771条评价）\n- 距离：距浦东机场 0.4km\n- 理由：评分最高、离机场最近，含早餐+健身房+接送机，赶早班机或深夜到达都很省心。\n\n**2. 澜庭浦东机场酒店**（3星）\n- 价格：¥477/晚 ｜ 评分：4.5（3943条评价）\n- 距离：距浦东机场 2.1km\n- 理由：性价比之选，含早餐、健身房、商务设施，同样提供接送机，适合出差中转。\n\n**3. 望舒浦东机场精选酒店**（3星）\n- 价格：¥513/晚 ｜ 评分：4.5（3401条评价）\n- 距离：距浦东机场 0.5km\n- 理由：离机场仅 0.5km，接送机方便，带健身房，价格适中。\n\n如果预算更紧，还有 **拾光浦东机场快捷酒店**（¥153/晚，2星，4.3分，距机场0.7km，含早餐+接送机）可选。需要我帮你对比其中几家吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 8,
+  "category": "simple",
+  "query": "虹桥火车站附近400以下的酒店",
+  "expected": {
+   "landmark": "虹桥火车站",
+   "max_price": 400
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "虹桥火车站",
+     "max_price": 400
+    },
+    "total_matched": 12,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND price <= ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.38,
+  "answer": "虹桥火车站附近 400 元以下，为你推荐这 3 家：\n\n**1. 半山虹桥火车站酒店** — ¥330/晚\n- 评分 4.5（4136 条评价）｜距虹桥火车站 0.8km\n- 推荐理由：距离最近、评分最高，含早餐，还有免费停车、近地铁、接送机，赶车最省心。\n\n**2. 栖云虹桥火车站酒店** — ¥298/晚\n- 评分 4.1（1163 条评价）｜距虹桥火车站 1.1km\n- 推荐理由：价格最低的一家，含早餐，带健身房和商务设施，适合出差办公。\n\n**3. 澜庭虹桥火车站酒店** — ¥320/晚\n- 评分 4.1（1893 条评价）｜距虹桥火车站 1.6km\n- 推荐理由：含早餐、健身房、商务，同样提供接送机服务。\n\n三家都在 400 元以内且含早餐。如果更看重步行距离选半山，想省钱选栖云。需要我帮你对比这几家的详细设施吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 9,
+  "category": "simple",
+  "query": "南京路步行街的五星酒店",
+  "expected": {
+   "landmark": "南京路步行街",
+   "min_star": 5
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "南京路步行街",
+     "min_star": 5
+    },
+    "total_matched": 5,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND star >= ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.47,
+  "answer": "南京路步行街附近共有 5 家五星酒店，为你推荐以下 3 家：\n\n**1. 望舒南京路步行街国际酒店**（id 50）\n- 价格：¥2087/晚 ｜ 评分：4.8（3688 条评价）\n- 距离南京路步行街 2.6 km\n- 理由：评分最高、口碑最好，含早餐、健身房、商务设施，近地铁，适合商务或品质出行。\n\n**2. 海棠南京路步行街国际酒店**（id 39）\n- 价格：¥2313/晚 ｜ 评分：4.6（4327 条评价）\n- 距离南京路步行街 2.2 km\n- 理由：评价数量最多，含早餐、健身房、近地铁，位置比第 1 家更近一些。\n\n**3. 听澜南京路步行街大酒店**（id 34）\n- 价格：¥1712/晚 ｜ 评分：4.2（2019 条评价）\n- 距离南京路步行街 0.3 km\n- 理由：离步行街最近（步行可达），含早餐、健身房、泳池、近地铁，价格也相对更低。\n\n补充：如果更看重性价比，还有一家望舒（id 53）¥973/晚、评分 4.4，含早餐、亲子，但距离 3.0 km 稍远。需要我帮你对比其中几家吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 10,
+  "category": "simple",
+  "query": "武康路附近可以带狗的酒店",
+  "expected": {
+   "landmark": "武康路",
+   "tags": [
+    "宠物友好"
+   ]
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "武康路",
+     "tags": [
+      "宠物友好"
+     ]
+    },
+    "total_matched": 6,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.29,
+  "answer": "武康路附近有 6 家宠物友好酒店，为你推荐以下 3 家：\n\n**1. 云舍武康路花园酒店** — ¥973/晚\n- 评分 4.5（2837 条评价）｜距武康路 2.2 km｜4 星\n- 理由：评分最高，宠物友好，另有免费停车、健身房、泳池，带狗出行配套最全。\n\n**2. 半山武康路花园酒店** — ¥874/晚\n- 评分 4.3（3952 条评价）｜距武康路 1.5 km｜4 星\n- 理由：距离更近，宠物友好且含早餐、近地铁，评价数量最多、口碑稳定。\n\n**3. 望舒武康路精选酒店** — ¥510/晚\n- 评分 4.0（704 条评价）｜距武康路 1.0 km｜3 星\n- 理由：离武康路最近、价格更实惠，宠物友好，还有泳池。\n\n如果预算更紧，还有听澜武康路便捷酒店（¥287，评分 3.9，距 2.0 km，宠物友好、近地铁）可选。需要我帮你对比其中几家吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 11,
+  "category": "multi",
+  "query": "外滩能看江景、有泳池，预算1500以内",
+  "expected": {
+   "landmark": "外滩",
+   "tags": [
+    "江景",
+    "泳池"
+   ],
+   "max_price": 1500
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "外滩",
+     "max_price": 1500,
+     "tags": [
+      "江景",
+      "泳池"
+     ]
+    },
+    "total_matched": 2,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND price <= ? AND (',' || tags || ',') LIKE ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 3.05,
+  "answer": "按你的条件（外滩、江景、泳池、1500元以内）找到 2 家：\n\n**1. 栖云外滩大酒店** ⭐⭐⭐⭐⭐\n- 价格：¥1320/晚\n- 评分：4.9（1966条评价）\n- 距离外滩：2.8 km\n- 理由：五星级，同时有江景和泳池，还含早餐、免费停车、健身房，预算内品质最高\n\n**2. 遇见外滩精选酒店** ⭐⭐⭐\n- 价格：¥568/晚\n- 评分：4.3（4573条评价）\n- 距离外滩：2.0 km\n- 理由：江景+泳池齐全，价格便宜一半多，离外滩更近，还含早餐、可带宠物\n\n如果更看重品质和口碑，选栖云；想省钱或带宠物，选遇见。需要我对比这两家的详细设施吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 3,
+  "slot_total": 3,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 12,
+  "category": "multi",
+  "query": "迪士尼附近的亲子酒店，要含早，800以内",
+  "expected": {
+   "landmark": "迪士尼",
+   "tags": [
+    "亲子",
+    "含早餐"
+   ],
+   "max_price": 800
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "迪士尼",
+     "max_price": 800,
+     "tags": [
+      "亲子",
+      "含早餐"
+     ]
+    },
+    "total_matched": 7,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND price <= ? AND (',' || tags || ',') LIKE ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.02,
+  "answer": "为您找到几家迪士尼附近、含早餐、800元以内的亲子酒店，推荐以下 3 家：\n\n**1. 云舍迪士尼精选酒店** — ¥520/晚\n- 评分 4.4，距迪士尼 0.5km（最近）\n- 含早餐 + 亲子，另有健身房、泳池，带娃玩水方便\n\n**2. 海棠迪士尼精选酒店** — ¥420/晚\n- 评分 4.4，距迪士尼 0.9km\n- 含早餐 + 亲子，价格更实惠，评价数超 4000 条，口碑稳定\n\n**3. 枫丹迪士尼精选酒店** — ¥412/晚\n- 评分 4.2，距迪士尼 2.2km\n- 含早餐 + 亲子，还带免费停车和健身房，自驾出行更省心\n\n如果最看重离园区近，选云舍；想省钱又要口碑，选海棠。需要我帮您对比这几家的详细设施吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 3,
+  "slot_total": 3,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 13,
+  "category": "multi",
+  "query": "陆家嘴商务出差，要有健身房，评分4.6以上",
+  "expected": {
+   "landmark": "陆家嘴",
+   "tags": [
+    "商务",
+    "健身房"
+   ],
+   "min_rating": 4.6
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "陆家嘴",
+     "min_rating": 4.6,
+     "tags": [
+      "健身房"
+     ]
+    },
+    "total_matched": 1,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND rating >= ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 1.94,
+  "answer": "根据您的需求（陆家嘴、有健身房、评分4.6以上），为您找到 1 家符合条件的酒店：\n\n**望舒陆家嘴大酒店**\n- 价格：¥1542/晚\n- 评分：4.6（2757 条评价）\n- 距离：距陆家嘴 1.5 公里\n- 星级：5 星\n- 理由：位于浦东新区陆家嘴，配备健身房，符合商务出差需求；同时含早餐、免费停车，评分达到您要求的 4.6 以上。\n\n如需放宽条件（如降低评分或价格上限）以查看更多选择，可以告诉我。",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 3,
+  "errors": [
+   "tags: 期望 ['商务', '健身房']，实际 ['健身房']"
+  ],
+  "pass": false
+ },
+ {
+  "id": 14,
+  "category": "multi",
+  "query": "静安寺附近，近地铁、含早餐、500以内",
+  "expected": {
+   "landmark": "静安寺",
+   "tags": [
+    "近地铁",
+    "含早餐"
+   ],
+   "max_price": 500
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "静安寺",
+     "max_price": 500,
+     "tags": [
+      "近地铁",
+      "含早餐"
+     ]
+    },
+    "total_matched": 3,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND price <= ? AND (',' || tags || ',') LIKE ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 3.07,
+  "answer": "静安寺附近符合「近地铁 + 含早餐 + 500元以内」的酒店共 3 家：\n\n**1. 拾光静安寺便捷酒店** ⭐⭐\n- 价格：¥324/晚 ｜ 评分：4.2（2545条评价）\n- 距离静安寺：0.7 km\n- 理由：三家里评分最高，含早餐、近地铁，还带商务和宠物友好标签，性价比最均衡。\n\n**2. 望舒静安寺便捷酒店** ⭐⭐\n- 价格：¥350/晚 ｜ 评分：3.7（4487条评价）\n- 距离静安寺：0.4 km\n- 理由：离静安寺最近，步行几分钟就到，含早餐、近地铁；但评分偏低，评价量大。\n\n**3. 云舍静安寺快捷酒店** ⭐⭐\n- 价格：¥203/晚 ｜ 评分：3.9（424条评价）\n- 距离静安寺：2.2 km\n- 理由：最便宜，含早餐、近地铁，预算优先可考虑；距离稍远。\n\n综合推荐 **拾光静安寺便捷酒店**：评分最高、距离近、价格也在预算内。需要我对比这几家的详细设施吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 3,
+  "slot_total": 3,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 15,
+  "category": "multi",
+  "query": "虹桥机场附近，免费停车还能接送机的",
+  "expected": {
+   "landmark": "虹桥机场",
+   "tags": [
+    "免费停车",
+    "接送机"
+   ]
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "虹桥机场",
+     "tags": [
+      "免费停车",
+      "接送机"
+     ]
+    },
+    "total_matched": 7,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND (',' || tags || ',') LIKE ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 4.15,
+  "answer": "按「虹桥机场 + 免费停车 + 接送机」检索到 7 家，推荐以下 3 家：\n\n**1. 听澜虹桥机场大酒店** — ¥2299/晚｜评分 4.6｜距机场 0.8km\n五星级，免费停车和接送机都有，还带健身房和商务设施，适合对品质要求高、需要商务接待的行程。\n\n**2. 海棠虹桥机场臻选酒店** — ¥821/晚｜评分 4.3｜距机场 0.6km\n四星级，离机场很近，含早餐，免费停车和接送机齐全，性价比和舒适度比较均衡。\n\n**3. 星澜虹桥机场酒店** — ¥416/晚｜评分 4.3｜距机场 1.7km\n三星级，价格实惠，免费停车和接送机都有，适合预算有限但想住得干净省心的旅客。\n\n另外还有更便宜的**望舒虹桥机场快捷酒店**（¥277，距机场仅 0.3km，评分 4.2，免费停车和接送机都有），如果只求过夜赶飞机可以考虑。\n\n需要我帮你对比其中几家的详细设施吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 16,
+  "category": "multi",
+  "query": "黄浦区四星以上带泳池的酒店",
+  "expected": {
+   "district": "黄浦",
+   "min_star": 4,
+   "tags": [
+    "泳池"
+   ]
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "district": "黄浦",
+     "min_star": 4,
+     "tags": [
+      "泳池"
+     ]
+    },
+    "total_matched": 9,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND district = ? AND star >= ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.1,
+  "answer": "黄浦区四星以上带泳池的酒店，为你推荐以下 3 家：\n\n**1. 栖云外滩大酒店** ⭐⭐⭐⭐⭐\n- 价格：¥1320/晚 ｜ 评分：4.9（1966 条评价）\n- 距外滩 2.8 km\n- 理由：评分最高，五星级，带泳池，另有含早餐、免费停车、健身房、江景\n\n**2. 望舒外滩大酒店** ⭐⭐⭐⭐⭐\n- 价格：¥1212/晚 ｜ 评分：4.6（2809 条评价）\n- 距外滩 0.3 km\n- 理由：离外滩最近，五星带泳池，还有亲子设施、免费停车、近地铁\n\n**3. 栖云人民广场臻选酒店** ⭐⭐⭐⭐\n- 价格：¥586/晚 ｜ 评分：4.4（1464 条评价）\n- 距人民广场 1.7 km\n- 理由：四星带泳池，价格最实惠，近地铁、宠物友好\n\n如果更看重性价比，选第 3 家；想住得离外滩近，选第 2 家；追求口碑和江景，选第 1 家。需要我帮你对比这几家吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 3,
+  "slot_total": 3,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 17,
+  "category": "multi",
+  "query": "浦东新区宠物友好、免费停车、600以内",
+  "expected": {
+   "district": "浦东新区",
+   "tags": [
+    "宠物友好",
+    "免费停车"
+   ],
+   "max_price": 600
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "district": "浦东新区",
+     "max_price": 600,
+     "tags": [
+      "宠物友好",
+      "免费停车"
+     ]
+    },
+    "total_matched": 0,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND district = ? AND price <= ? AND (',' || tags || ',') LIKE ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   },
+   {
+    "tool": "search_hotels",
+    "args": {
+     "district": "浦东新区",
+     "max_price": 600,
+     "tags": [
+      "宠物友好"
+     ]
+    },
+    "total_matched": 6,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND district = ? AND price <= ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.63,
+  "answer": "**说明：** 浦东新区 600 元以内同时满足「宠物友好 + 免费停车」的酒店没有检索到，我放宽了「免费停车」这一条件（保留宠物友好和 600 元以内）。以下结果均**不含免费停车**，如需停车请提前和酒店确认。\n\n推荐 3 家：\n\n1. **半山陆家嘴酒店**（陆家嘴）\n   - 价格 546 元/晚，评分 4.4（4160 条评价），距陆家嘴 0.3km\n   - 3 星，宠物友好，另含早餐、商务、江景，位置最靠近陆家嘴\n\n2. **栖云陆家嘴花园酒店**（陆家嘴）\n   - 价格 578 元/晚，评分 4.4（856 条评价），距陆家嘴 0.7km\n   - 4 星，宠物友好，含早餐、商务，是这几家里星级最高的\n\n3. **云舍陆家嘴便捷酒店**（陆家嘴）\n   - 价格 344 元/晚，评分 4.0（4837 条评价），距陆家嘴 0.5km\n   - 2 星，宠物友好，含早餐、亲子、商务，价格最实惠\n\n如果停车是硬性需求，可以告诉我预算能否放宽到 600 以上，我再帮你查带免费停车的选项。",
+  "n_tool_calls": 2,
+  "slot_correct": 3,
+  "slot_total": 3,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 18,
+  "category": "multi",
+  "query": "徐汇区300以内、离地铁近的酒店",
+  "expected": {
+   "district": "徐汇",
+   "max_price": 300,
+   "tags": [
+    "近地铁"
+   ]
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "district": "徐汇",
+     "max_price": 300,
+     "tags": [
+      "近地铁"
+     ]
+    },
+    "total_matched": 6,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND district = ? AND price <= ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.06,
+  "answer": "在徐汇区找到 6 家 300 元以内、近地铁的酒店，为你推荐以下 3 家：\n\n**1. 栖云徐家汇精选酒店** — ¥252/晚\n- 评分 4.7（145 条评价）｜3 星｜距徐家汇 2.2km\n- 推荐理由：本次结果中评分最高，且带健身房、泳池、商务设施，性价比突出\n\n**2. 望舒徐家汇便捷酒店** — ¥249/晚\n- 评分 4.0（3181 条评价）｜2 星｜距徐家汇 1.6km\n- 推荐理由：价格更低，含早餐，评价量大、口碑稳定，离徐家汇更近\n\n**3. 青禾武康路快捷酒店** — ¥298/晚\n- 评分 3.7（601 条评价）｜2 星｜距武康路 0.4km\n- 推荐理由：如果你更看重步行距离，这家离武康路仅 400 米，出行最方便\n\n另外还有枫丹武康路快捷酒店（¥192，评分 3.9）和听澜武康路便捷酒店（¥287，评分 3.9，亲子/宠物友好）可选，需要的话我可以帮你对比。",
+  "n_tool_calls": 1,
+  "slot_correct": 3,
+  "slot_total": 3,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 19,
+  "category": "multi",
+  "query": "长宁区有健身房的商务酒店",
+  "expected": {
+   "district": "长宁",
+   "tags": [
+    "商务",
+    "健身房"
+   ]
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "district": "长宁",
+     "tags": [
+      "健身房",
+      "商务"
+     ]
+    },
+    "total_matched": 4,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND district = ? AND (',' || tags || ',') LIKE ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.27,
+  "answer": "长宁区同时有健身房和商务属性的酒店共 4 家，推荐以下 3 家：\n\n**1. 云舍虹桥机场花园酒店**（4星）\n- 价格：¥756/晚 ｜ 评分：4.6（4520条评价）\n- 距虹桥机场 2.4km\n- 理由：健身房+商务齐全，还带含早餐、泳池、近地铁和接送机，性价比与配套最均衡\n\n**2. 听澜虹桥机场大酒店**（5星）\n- 价格：¥2299/晚 ｜ 评分：4.6（2012条评价）\n- 距虹桥机场 0.8km\n- 理由：五星级，离机场最近，有健身房、商务、免费停车和接送机，适合高预算商务出行\n\n**3. 海棠虹桥机场臻选酒店**（4星）\n- 价格：¥493/晚 ｜ 评分：4.2（4063条评价）\n- 距虹桥机场 1.9km\n- 理由：价格最低的4星选择，健身房、泳池、商务、接送机都有，预算有限时很合适\n\n（另有星澜虹桥机场酒店 ¥466，3星、评分3.8，也满足条件，但评分偏低未列入推荐。）\n\n需要我按价格或距离重新排序，或对比其中几家吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 20,
+  "category": "multi",
+  "query": "豫园附近含早餐、评分4.5以上，按价格从低到高",
+  "expected": {
+   "landmark": "豫园",
+   "tags": [
+    "含早餐"
+   ],
+   "min_rating": 4.5,
+   "sort_by": "price_asc"
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "豫园",
+     "min_rating": 4.5,
+     "tags": [
+      "含早餐"
+     ],
+     "sort_by": "price_asc"
+    },
+    "total_matched": 5,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND rating >= ? AND (',' || tags || ',') LIKE ? ORDER BY price ASC LIMIT 5"
+   }
+  ],
+  "latency": 2.4,
+  "answer": "按价格从低到高，豫园附近含早餐、评分4.5以上的酒店共找到5家，推荐以下3家：\n\n**1. 遇见豫园臻选酒店** — ¥511/晚\n- 评分 4.5｜距豫园 2.0 km｜4星\n- 含早餐、近地铁，是符合条件里最便宜的一家，性价比最高\n\n**2. 拾光豫园臻选酒店** — ¥629/晚\n- 评分 4.5｜距豫园 0.3 km｜4星\n- 含早餐，另有免费停车、健身房、近地铁；离豫园步行可达，位置最方便\n\n**3. 拾光豫园花园酒店** — ¥660/晚\n- 评分 4.7｜距豫园 2.5 km｜4星\n- 含早餐，配套丰富（亲子、健身房、宠物友好、商务、近地铁），评分更高\n\n如果更看重离豫园近，选第2家；想省钱选第1家；想要高评分和齐全设施选第3家。需要我对比这几家的详细设施吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 4,
+  "slot_total": 4,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 21,
+  "category": "colloquial",
+  "query": "带娃去迪士尼玩两天，住哪儿好，一晚七八百以内",
+  "expected": {
+   "landmark": "迪士尼",
+   "tags": [
+    "亲子"
+   ],
+   "max_price": 800
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "迪士尼",
+     "max_price": 800,
+     "tags": [
+      "亲子"
+     ]
+    },
+    "total_matched": 11,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND price <= ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 3.94,
+  "answer": "按你的需求（迪士尼附近、亲子、每晚800元以内）筛选后，推荐这3家：\n\n**1. 栖云迪士尼精选酒店** — ¥483/晚\n- 评分 4.8（2840条评价），距迪士尼 0.2km\n- 亲子房型，带免费停车；离园区最近，带娃看完烟花回酒店最省事，价格也最划算\n\n**2. 遇见迪士尼臻选酒店** — ¥594/晚\n- 评分 4.6（2746条评价），距迪士尼 2.9km，四星\n- 亲子+免费停车+健身房，四星里性价比不错，适合想住得舒服一点的家庭\n\n**3. 云舍迪士尼精选酒店** — ¥520/晚\n- 评分 4.4（1565条评价），距迪士尼 0.5km\n- 含早餐+亲子+健身房+泳池，早上不用出门找吃的，酒店里有泳池孩子也能玩\n\n如果最看重\"离园区近\"，选栖云；想住四星、设施更全，选遇见；想含早餐又有泳池，选云舍。需要我帮你对比这几家的详细设施吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 3,
+  "slot_total": 3,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 22,
+  "category": "colloquial",
+  "query": "明天一早从浦东飞，想住机场旁边",
+  "expected": {
+   "landmark": "浦东机场"
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "浦东机场",
+     "sort_by": "distance"
+    },
+    "total_matched": 24,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? ORDER BY distance_km ASC LIMIT 5"
+   }
+  ],
+  "latency": 2.93,
+  "answer": "按“离浦东机场最近”帮你找了，以下 3 家都带接送机，明早赶飞机方便：\n\n**1. 海棠浦东机场精选酒店** — ¥437/晚，评分 4.0，距机场 0.1km\n3 星，含早餐 + 接送机，价格适中，步行距离级别，赶早班机最省心。\n\n**2. 云舍浦东机场国际酒店** — ¥1041/晚，评分 4.9，距机场 0.4km\n5 星，含早餐、健身房、接送机，评分是这批里最高的，适合想住得舒服一点。\n\n**3. 青禾浦东机场便捷酒店** — ¥210/晚，评分 3.6，距机场 0.4km\n2 星，最便宜，带接送机和商务设施，只求过夜的话性价比高。\n\n如果预算有限又想要好评，也可以看**枫丹浦东机场酒店**（¥545，3.9 分，0.3km，含早餐+接送机）。需要我帮你对比其中几家吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 1,
+  "slot_total": 1,
+  "errors": [
+   "多余条件 sort_by=distance"
+  ],
+  "pass": false
+ },
+ {
+  "id": 23,
+  "category": "colloquial",
+  "query": "想在外滩看夜景，房间能看到黄浦江的",
+  "expected": {
+   "landmark": "外滩",
+   "tags": [
+    "江景"
+   ]
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "外滩",
+     "tags": [
+      "江景"
+     ]
+    },
+    "total_matched": 14,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.31,
+  "answer": "根据您“外滩 + 房间能看到黄浦江”的需求，我筛选出以下几家（均带江景）：\n\n**1. 栖云外滩大酒店** ⭐⭐⭐⭐⭐\n- 价格：¥1320/晚｜评分：4.9（1966条评价）\n- 距离外滩：2.8 km\n- 理由：评分最高，5星配置，含早餐、泳池、健身房、免费停车，江景房看夜景体验最佳\n\n**2. 拾光外滩酒店** ⭐⭐⭐\n- 价格：¥613/晚｜评分：4.5（3602条评价）\n- 距离外滩：0.2 km\n- 理由：离外滩最近，步行即到，江景房性价比高，适合想近距离逛外滩看夜景\n\n**3. 青禾外滩臻选酒店** ⭐⭐⭐⭐\n- 价格：¥547/晚｜评分：4.5（1303条评价）\n- 距离外滩：1.1 km\n- 理由：4星、价格实惠，含早餐、健身房、免费停车、近地铁，江景房兼顾舒适与预算\n\n如果更看重“离外滩近”，推荐拾光；更看重品质和景观体验，推荐栖云。需要我按价格或距离重新排序，或对比其中几家吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 24,
+  "category": "colloquial",
+  "query": "跟同事来陆家嘴开会，要方便办公的",
+  "expected": {
+   "landmark": "陆家嘴",
+   "tags": [
+    "商务"
+   ]
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "陆家嘴",
+     "tags": [
+      "商务"
+     ]
+    },
+    "total_matched": 16,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.15,
+  "answer": "在陆家嘴找带商务设施的酒店，为你推荐这 3 家：\n\n**1. 栖云陆家嘴国际酒店**（5星）\n- 价格：¥1512/晚 ｜ 评分：4.8（1556条评价）\n- 距离陆家嘴：2.4km\n- 理由：评分最高，带商务设施、泳池和近地铁，开会通勤方便，适合和同事一起住。\n\n**2. 望舒陆家嘴臻选酒店**（4星）\n- 价格：¥1148/晚 ｜ 评分：4.5（2641条评价）\n- 距离陆家嘴：2.4km\n- 理由：性价比更好，有商务设施、健身房、免费停车和近地铁，如果同事自驾过来很合适。\n\n**3. 半山陆家嘴酒店**（3星）\n- 价格：¥546/晚 ｜ 评分：4.4（4160条评价）\n- 距离陆家嘴：0.3km\n- 理由：离陆家嘴最近，步行可达，含早餐、带商务设施和江景，预算有限又要求通勤方便的话首选。\n\n需要我帮你对比其中几家的详细设施，或者加上预算、星级等条件再筛一遍吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 25,
+  "category": "colloquial",
+  "query": "自驾去静安寺附近，需要能停车的地方",
+  "expected": {
+   "landmark": "静安寺",
+   "tags": [
+    "免费停车"
+   ]
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "静安寺",
+     "tags": [
+      "免费停车"
+     ]
+    },
+    "total_matched": 8,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 3.01,
+  "answer": "静安寺附近有 8 家带免费停车的酒店，为你推荐以下 3 家：\n\n**1. 半山静安寺大酒店** ⭐⭐⭐⭐⭐\n- 价格：¥1428/晚｜评分：4.8（4587 条评价）\n- 距离静安寺：0.4 km\n- 理由：距静安寺最近的一家五星酒店，含早餐、免费停车、健身房，还近地铁，自驾出行最省心。\n\n**2. 望舒静安寺大酒店** ⭐⭐⭐⭐⭐\n- 价格：¥1352/晚｜评分：4.8（1182 条评价）\n- 距离静安寺：2.8 km\n- 理由：同为 4.8 高分五星，价格比上一家低一些，含早餐、亲子设施、免费停车和健身房。\n\n**3. 望舒静安寺花园酒店** ⭐⭐⭐⭐\n- 价格：¥944/晚｜评分：4.2（3586 条评价）\n- 距离静安寺：1.9 km\n- 理由：四星性价比之选，含早餐、免费停车、健身房、近地铁，适合预算更紧凑的自驾行程。\n\n如果更看重距离，选第 1 家；想省钱又保留四星品质，选第 3 家。需要我帮你对比这几家的详细设施吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 26,
+  "category": "colloquial",
+  "query": "穷游上海，在人民广场附近找个两百块以内的",
+  "expected": {
+   "landmark": "人民广场",
+   "max_price": 200
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "人民广场",
+     "max_price": 200
+    },
+    "total_matched": 1,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND price <= ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 1.87,
+  "answer": "在人民广场附近、200元以内，只找到 1 家符合条件的酒店：\n\n**海棠人民广场快捷酒店**\n- 价格：¥168/晚\n- 评分：4.1（3676 条评价）\n- 距离：距人民广场约 2.7 公里\n- 亮点：近地铁，出行方便，适合穷游\n\n这是该条件下唯一的选择，价格在预算内，交通也方便。如果想有更多选择，可以适当放宽预算（比如 250 元以内）或扩大范围到黄浦区其他位置，我可以再帮你搜一次。",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 27,
+  "category": "colloquial",
+  "query": "带着猫出差去徐家汇",
+  "expected": {
+   "landmark": "徐家汇",
+   "tags": [
+    "宠物友好"
+   ]
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "徐家汇",
+     "tags": [
+      "宠物友好"
+     ]
+    },
+    "total_matched": 5,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 3.31,
+  "answer": "按「徐家汇 + 宠物友好」为你找到 5 家，推荐以下 3 家：\n\n**1. 遇见徐家汇酒店** — ¥548/晚，评分 4.5，距徐家汇 2.1km\n3 星，宠物友好，含早餐、泳池。评分最高、口碑最好（4403 条评价），带猫入住还含早餐，性价比不错。\n\n**2. 澜庭徐家汇国际酒店** — ¥1226/晚，评分 4.4，距徐家汇 2.7km\n5 星，宠物友好，免费停车、健身房、泳池。出差想住得舒适、有会议或接待需求可以选它。\n\n**3. 青禾徐家汇精选酒店** — ¥301/晚，评分 4.1，距徐家汇 2.6km\n3 星，宠物友好，健身房、近地铁。预算优先的话这家最省，通勤也方便。\n\n如果更看重离徐家汇近，还有 **听澜徐家汇精选酒店**（¥529，4.1 分，仅 1.0km，宠物友好+近地铁）可选。需要我按价格或距离重新排序吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 28,
+  "category": "colloquial",
+  "query": "坐高铁到虹桥站，第二天一早还要赶车",
+  "expected": {
+   "landmark": "虹桥火车站"
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "虹桥火车站",
+     "sort_by": "distance"
+    },
+    "total_matched": 27,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? ORDER BY distance_km ASC LIMIT 5"
+   }
+  ],
+  "latency": 2.34,
+  "answer": "按“离虹桥火车站最近”帮你找了，方便第二天一早赶车：\n\n**1. 青禾虹桥火车站花园酒店** — ¥906/晚，评分 4.3，距虹桥火车站 0.1km\n就在站边，步行几分钟进站；含早餐，早上赶车前能吃上饭，也带商务和近地铁标签。\n\n**2. 望舒虹桥火车站臻选酒店** — ¥461/晚，评分 4.0，距虹桥火车站 0.3km\n性价比最高，同样含早餐、近地铁，还有免费停车和接送机；步行到站也很近。\n\n**3. 星澜虹桥火车站花园酒店** — ¥650/晚，评分 4.5，距虹桥火车站 0.8km\n评分最高的一家，带接送机和近地铁，适合想住得舒服一点又不想走太远。\n\n如果只求“出门就进站”，选第 1 家；想省钱选第 2 家。需要我帮你对比这几家的详细设施吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 1,
+  "slot_total": 1,
+  "errors": [
+   "多余条件 sort_by=distance"
+  ],
+  "pass": false
+ },
+ {
+  "id": 29,
+  "category": "colloquial",
+  "query": "想住得高档一点，南京路附近五星的",
+  "expected": {
+   "landmark": "南京路步行街",
+   "min_star": 5
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "南京路步行街",
+     "min_star": 5
+    },
+    "total_matched": 5,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND star >= ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.37,
+  "answer": "南京路步行街附近共有 5 家五星酒店，为你推荐以下 3 家：\n\n**1. 望舒南京路步行街国际酒店**（id 50）\n- 价格 ¥2087/晚 ｜ 评分 4.8（3688 条评价）\n- 距南京路步行街 2.6 km\n- 理由：五星级，评分最高、口碑最扎实，含早餐、健身房、商务设施，近地铁，适合高档商务出行。\n\n**2. 海棠南京路步行街国际酒店**（id 39）\n- 价格 ¥2313/晚 ｜ 评分 4.6（4327 条评价）\n- 距南京路步行街 2.2 km\n- 理由：五星级，评价数量最多，含早餐、健身房、近地铁，档次与口碑兼顾。\n\n**3. 听澜南京路步行街大酒店**（id 34）\n- 价格 ¥1712/晚 ｜ 评分 4.2（2019 条评价）\n- 距南京路步行街 0.3 km\n- 理由：五星级，位置最近（步行可达），含早餐、健身房、泳池、近地铁，价格也相对友好。\n\n如果更看重评分选第 1 家，更看重离南京路近选第 3 家。需要我对比这几家的详细设施吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 30,
+  "category": "colloquial",
+  "query": "早上想游泳健身，陆家嘴有这种酒店吗",
+  "expected": {
+   "landmark": "陆家嘴",
+   "tags": [
+    "泳池",
+    "健身房"
+   ]
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "陆家嘴",
+     "tags": [
+      "泳池",
+      "健身房"
+     ]
+    },
+    "total_matched": 1,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND (',' || tags || ',') LIKE ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 1.41,
+  "answer": "陆家嘴有符合你需求的酒店，共找到 1 家：\n\n**望舒陆家嘴国际酒店**（浦东新区 · 陆家嘴）\n- 价格：¥2852/晚\n- 评分：4.5（3262 条评价）\n- 距离：距陆家嘴约 2.7 公里\n- 星级：5 星\n- 理由：同时配备**泳池**和**健身房**，早上可以游泳健身；另外还有江景、近地铁，出行方便。\n\n需要我帮你看看这家酒店的详细设施（比如泳池开放时间）吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 31,
+  "category": "colloquial",
+  "query": "外滩附近不超过一千的",
+  "expected": {
+   "landmark": "外滩",
+   "max_price": 1000
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "外滩",
+     "max_price": 1000
+    },
+    "total_matched": 24,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND price <= ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.23,
+  "answer": "外滩附近、每晚不超过 1000 元的酒店，为你推荐以下 3 家：\n\n**1. 拾光外滩酒店** — ¥613/晚，评分 4.5\n- 距外滩仅 0.2 公里，步行几分钟就到，是这几家里离外滩最近的\n- 含早餐、有江景房，3 星\n- 适合：想住在江边、出门就能逛外滩\n\n**2. 青禾外滩臻选酒店** — ¥547/晚，评分 4.5\n- 距外滩 1.1 公里，4 星\n- 含早餐、免费停车、健身房、江景、近地铁，设施最全\n- 适合：自驾或想住得舒适一些\n\n**3. 听澜外滩酒店** — ¥375/晚，评分 4.5\n- 距外滩 1.6 公里，3 星\n- 含早餐、健身房、江景、近地铁，价格最实惠\n- 适合：预算优先，同时想要江景\n\n如果更看重离外滩的距离，选拾光；想要性价比和设施齐全，选青禾。需要我按价格从低到高或按距离重新排序吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 32,
+  "category": "colloquial",
+  "query": "预算三百，徐汇区，要含早",
+  "expected": {
+   "district": "徐汇",
+   "max_price": 300,
+   "tags": [
+    "含早餐"
+   ]
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "district": "徐汇",
+     "max_price": 300,
+     "tags": [
+      "含早餐"
+     ]
+    },
+    "total_matched": 4,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND district = ? AND price <= ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.1,
+  "answer": "在徐汇区、预算300元以内、含早餐的条件下，为你找到4家酒店，推荐以下3家：\n\n**1. 云舍武康路酒店** — ¥294/晚\n- 评分 4.2（282条评价）｜3星｜距武康路 1.2km\n- 推荐理由：本次结果中评分最高，含早餐，还带免费停车，预算内性价比最好。\n\n**2. 望舒徐家汇便捷酒店** — ¥249/晚\n- 评分 4.0（3181条评价）｜2星｜距徐家汇 1.6km\n- 推荐理由：含早餐、近地铁，评价数量多、口碑稳定，价格比预算低不少。\n\n**3. 拾光武康路便捷酒店** — ¥213/晚\n- 评分 3.9（2974条评价）｜2星｜距武康路 0.9km\n- 推荐理由：含早餐，离武康路最近，价格更省。\n\n另外还有一家 **青禾武康路快捷酒店**（¥159，评分3.7，含早餐、宠物友好、商务），价格最低但评分偏低，如预算优先可考虑。\n\n需要我帮你对比其中几家，或看看具体设施吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 3,
+  "slot_total": 3,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 33,
+  "category": "colloquial",
+  "query": "虹桥机场附近最便宜的一家",
+  "expected": {
+   "landmark": "虹桥机场",
+   "sort_by": "price_asc"
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "虹桥机场",
+     "sort_by": "price_asc",
+     "limit": 3
+    },
+    "total_matched": 23,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? ORDER BY price ASC LIMIT 3"
+   }
+  ],
+  "latency": 1.44,
+  "answer": "虹桥机场附近最便宜的一家：\n\n**澜庭虹桥机场快捷酒店**（长宁区）\n- 价格：¥158/晚（该区域最低价）\n- 评分：4.0（2586 条评价）\n- 距离：距虹桥机场约 1.5 公里\n- 亮点：2 星，提供接送机、近地铁，另有亲子、宠物友好、商务标签\n\n如果想住得更近，**澜庭虹桥机场便捷酒店**（¥162/晚，4.0 分）距机场仅 0.9 公里，只贵 4 元，也值得考虑。",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 34,
+  "category": "colloquial",
+  "query": "豫园附近能走路去地铁站的",
+  "expected": {
+   "landmark": "豫园",
+   "tags": [
+    "近地铁"
+   ]
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "豫园",
+     "tags": [
+      "近地铁"
+     ]
+    },
+    "total_matched": 15,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.01,
+  "answer": "豫园附近、带“近地铁”标签的酒店，为你推荐这 3 家：\n\n**1. 望舒豫园臻选酒店**（黄浦区）\n- 价格：¥780/晚 ｜ 评分：4.8（589条评价）｜ 距豫园 0.5km\n- 理由：距豫园最近的高分选择，步行可达，含早餐、近地铁，还支持宠物友好\n\n**2. 拾光豫园臻选酒店**（黄浦区）\n- 价格：¥629/晚 ｜ 评分：4.5（376条评价）｜ 距豫园 0.3km\n- 理由：离豫园最近（0.3km），价格更友好，含早餐、免费停车、健身房、近地铁\n\n**3. 拾光豫园花园酒店**（黄浦区）\n- 价格：¥660/晚 ｜ 评分：4.7（1938条评价）｜ 距豫园 2.5km\n- 理由：口碑评价量最大，设施最全（含早餐、亲子、健身房、商务、宠物友好、近地铁），适合带娃或出差\n\n如果更看重“走路去地铁站”的便利，建议优先看前两家（距豫园 0.3–0.5km，步行范围内）。需要我帮你对比这几家的详细设施吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 35,
+  "category": "colloquial",
+  "query": "武康路附近，口碑好一点的",
+  "expected": {
+   "landmark": "武康路"
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "武康路",
+     "sort_by": "rating"
+    },
+    "total_matched": 25,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.87,
+  "answer": "武康路附近口碑较好的酒店，为你推荐以下 3 家：\n\n**1. 栖云武康路国际酒店** ⭐⭐⭐⭐⭐\n- 价格：¥995/晚\n- 评分：4.6（4301 条评价）\n- 距离：武康路 0.4 km\n- 理由：评分最高档且评价量大、口碑稳定，离武康路最近，含早餐和健身房，性价比在这几家里最突出。\n\n**2. 枫丹武康路国际酒店** ⭐⭐⭐⭐⭐\n- 价格：¥1887/晚\n- 评分：4.6（4749 条评价）\n- 距离：武康路 1.8 km\n- 理由：评价数最多、口碑最扎实，五星配置，含早餐、健身房、近地铁，还带亲子设施，适合带娃出行。\n\n**3. 云舍武康路花园酒店** ⭐⭐⭐⭐\n- 价格：¥973/晚\n- 评分：4.5（2837 条评价）\n- 距离：武康路 2.2 km\n- 理由：四星里口碑很好，有免费停车、泳池、健身房，还宠物友好，自驾或带宠物的话很合适。\n\n如果更看重\"离武康路近\"，首选栖云；想住得更好一点选枫丹。需要我帮你对比这几家的详细设施吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 1,
+  "slot_total": 1,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 36,
+  "category": "sort",
+  "query": "陆家嘴离得最近的酒店",
+  "expected": {
+   "landmark": "陆家嘴",
+   "sort_by": "distance"
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "陆家嘴",
+     "sort_by": "distance"
+    },
+    "total_matched": 26,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? ORDER BY distance_km ASC LIMIT 5"
+   }
+  ],
+  "latency": 3.17,
+  "answer": "按离陆家嘴的距离从近到远，推荐以下 3 家：\n\n1. **拾光陆家嘴快捷酒店** — 距陆家嘴 0.1km，¥276/晚，评分 3.6（2星）\n   距离最近，价格最低，适合预算有限、只想就近落脚。\n\n2. **拾光陆家嘴酒店** — 距陆家嘴 0.2km，¥447/晚，评分 3.9（3星）\n   步行几分钟即到，含早餐、商务设施，性价比与距离兼顾。\n\n3. **半山陆家嘴酒店** — 距陆家嘴 0.3km，¥546/晚，评分 4.4（3星）\n   距离同样很近，评分最高，含早餐、江景、商务、宠物友好，适合想住得舒服些。\n\n如果更看重评分而非距离，也可以考虑 0.5km 的云舍陆家嘴便捷酒店（¥344，评分 4.0）。需要我按价格或评分重新排序吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 37,
+  "category": "sort",
+  "query": "静安区最贵的酒店",
+  "expected": {
+   "district": "静安",
+   "sort_by": "price_desc"
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "district": "静安",
+     "sort_by": "price_desc"
+    },
+    "total_matched": 26,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND district = ? ORDER BY price DESC LIMIT 5"
+   }
+  ],
+  "latency": 1.96,
+  "answer": "静安区最贵的酒店是：\n\n**望舒静安寺国际酒店** — ¥2049/晚\n- 评分 4.1（915 条评价），五星级\n- 距静安寺约 1.0 公里\n- 设施：含早餐、免费停车、健身房、泳池、近地铁\n\n这是静安区检索结果中价格最高的一家。不过它的评分（4.1）在静安五星酒店里偏低，如果您更看重口碑，同区还有几家价格略低但评分更高的选择，比如：\n\n- **听澜静安寺国际酒店** ¥1665，评分 4.5，距静安寺 1.8 公里（含早餐、亲子、免费停车）\n- **半山静安寺大酒店** ¥1428，评分 4.8，距静安寺仅 0.4 公里（含早餐、免费停车、健身房、近地铁）\n\n需要我帮您对比这几家吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 38,
+  "category": "sort",
+  "query": "浦东新区评分最高的酒店",
+  "expected": {
+   "district": "浦东新区",
+   "sort_by": "rating"
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "district": "浦东新区",
+     "sort_by": "rating"
+    },
+    "total_matched": 74,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND district = ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 1.81,
+  "answer": "浦东新区评分最高的酒店如下（按评分排序）：\n\n**1. 云舍浦东机场国际酒店** ⭐ 4.9\n- 价格：¥1041/晚｜五星\n- 位置：浦东机场旁，距机场 0.4 km\n- 亮点：含早餐、健身房、接送机；3771 条评价，口碑最扎实\n\n**2. 海棠迪士尼臻选酒店** ⭐ 4.9\n- 价格：¥1003/晚｜四星\n- 位置：迪士尼附近，距园区 1.6 km\n- 亮点：含早餐、商务设施；3456 条评价\n\n**3. 栖云迪士尼精选酒店** ⭐ 4.8\n- 价格：¥483/晚｜三星\n- 位置：距迪士尼仅 0.2 km\n- 亮点：亲子、免费停车、商务；性价比最高\n\n前两家同为 4.9 分，若看重机场出行选云舍，去迪士尼玩选海棠臻选；预算有限则栖云精选更划算。需要我按价格或距离再排一下吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 39,
+  "category": "sort",
+  "query": "人民广场附近的酒店按距离排",
+  "expected": {
+   "landmark": "人民广场",
+   "sort_by": "distance"
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "人民广场",
+     "sort_by": "distance"
+    },
+    "total_matched": 21,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? ORDER BY distance_km ASC LIMIT 5"
+   }
+  ],
+  "latency": 1.79,
+  "answer": "按距离从近到远，人民广场附近推荐这 3 家：\n\n1. **望舒人民广场便捷酒店** — ¥305/晚，评分 4.1，距人民广场 0.2km\n   2 星，含早餐、近地铁，距离最近且带早餐，性价比不错。\n\n2. **青禾人民广场酒店** — ¥332/晚，评分 4.3，距人民广场 0.3km\n   3 星，免费停车，评分是这几家里最高的，适合自驾。\n\n3. **遇见人民广场便捷酒店** — ¥313/晚，评分 3.8，距人民广场 0.3km\n   2 星，亲子、近地铁，带小孩出行方便。\n\n补充：同区域还有拾光人民广场快捷酒店（¥243，评分 3.6，0.2km，最便宜）和云舍人民广场国际酒店（¥2150，5 星，0.8km）。需要我按价格或评分重新排序吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 40,
+  "category": "sort",
+  "query": "外滩附近的酒店从便宜到贵排",
+  "expected": {
+   "landmark": "外滩",
+   "sort_by": "price_asc"
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "外滩",
+     "sort_by": "price_asc"
+    },
+    "total_matched": 30,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? ORDER BY price ASC LIMIT 5"
+   }
+  ],
+  "latency": 2.1,
+  "answer": "外滩附近酒店，按价格从低到高（共匹配 30 家，以下为最便宜的 5 家）：\n\n| 酒店 | 价格/晚 | 评分 | 距外滩 | 特色 |\n|---|---|---|---|---|\n| 青禾外滩快捷酒店 | ¥202 | 4.3 | 2.5 km | 免费停车、商务、江景 |\n| 星澜外滩便捷酒店 | ¥222 | 4.0 | 0.4 km | 亲子、免费停车、近地铁 |\n| 听澜外滩快捷酒店 | ¥261 | 3.7 | 1.9 km | 商务、江景 |\n| 枫丹外滩便捷酒店 | ¥274 | 3.9 | 1.4 km | 含早餐、免费停车、健身房、商务、近地铁 |\n| 望舒外滩便捷酒店 | ¥280 | 4.1 | 0.7 km | 商务、近地铁 |\n\n推荐 3 家：\n- **青禾外滩快捷酒店**（¥202，4.3分）：最便宜且评分最高，带江景和免费停车，但离外滩稍远（2.5 km）。\n- **星澜外滩便捷酒店**（¥222，4.0分）：价格第二低，距外滩仅 0.4 km，步行可达，适合想就近逛外滩。\n- **望舒外滩便捷酒店**（¥280，4.1分）：0.7 km 近地铁，评分不错，性价比均衡。\n\n需要我按距离或评分重新排序，或加上预算/星级筛选吗？",
+  "n_tool_calls": 1,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": 41,
+  "category": "vague",
+  "query": "帮我订个酒店",
+  "expected": {
+   "clarify": true
+  },
+  "status": "answer",
+  "trace": [],
+  "latency": 0.73,
+  "answer": "您好！请问您想订在上海哪个区域或地标附近呢？比如外滩、南京路、陆家嘴、静安寺、徐家汇，或者某个行政区（黄浦、浦东、静安等）。另外如果有预算、星级、入住人数等要求也可以告诉我～",
+  "n_tool_calls": 0,
+  "pass": false,
+  "errors": [
+   "应该追问位置，但直接搜索了"
+  ],
+  "slot_correct": 0,
+  "slot_total": 0
+ },
+ {
+  "id": 42,
+  "category": "vague",
+  "query": "有没有便宜点的酒店",
+  "expected": {
+   "clarify": true
+  },
+  "status": "answer",
+  "trace": [],
+  "latency": 0.66,
+  "answer": "您好！想帮您找便宜些的酒店，不过还需要先确认一下位置——请问您想住在上海的哪个区域或地标附近呢？（比如外滩、人民广场、静安寺、陆家嘴等）这样我才能帮您精准查找。",
+  "n_tool_calls": 0,
+  "pass": false,
+  "errors": [
+   "应该追问位置，但直接搜索了"
+  ],
+  "slot_correct": 0,
+  "slot_total": 0
+ },
+ {
+  "id": 43,
+  "category": "vague",
+  "query": "推荐一个含早餐的酒店",
+  "expected": {
+   "clarify": true
+  },
+  "status": "clarify",
+  "trace": [
+   {
+    "tool": "ask_clarification",
+    "args": {
+     "question": "请问您想住在上海的哪个区域或地标附近呢？（比如外滩、南京路步行街、陆家嘴、静安寺、徐家汇、迪士尼、虹桥机场等）"
+    }
+   }
+  ],
+  "latency": 0.62,
+  "answer": "请问您想住在上海的哪个区域或地标附近呢？（比如外滩、南京路步行街、陆家嘴、静安寺、徐家汇、迪士尼、虹桥机场等）",
+  "n_tool_calls": 1,
+  "pass": true,
+  "errors": [],
+  "slot_correct": 0,
+  "slot_total": 0
+ },
+ {
+  "id": 44,
+  "category": "vague",
+  "query": "我想住好一点的",
+  "expected": {
+   "clarify": true
+  },
+  "status": "answer",
+  "trace": [],
+  "latency": 0.56,
+  "answer": "您好！想住好一点的没问题～ 不过我还需要知道您想住在上海哪个区域或地标附近（比如外滩、静安寺、陆家嘴、迪士尼等），才能帮您找到合适的酒店。请问您有偏好的位置吗？",
+  "n_tool_calls": 0,
+  "pass": false,
+  "errors": [
+   "应该追问位置，但直接搜索了"
+  ],
+  "slot_correct": 0,
+  "slot_total": 0
+ },
+ {
+  "id": 45,
+  "category": "vague",
+  "query": "上海酒店推荐",
+  "expected": {
+   "clarify": true
+  },
+  "status": "answer",
+  "trace": [],
+  "latency": 1.33,
+  "answer": "您好！为了帮您推荐合适的上海酒店，请问您想住在哪个区域或地标附近呢？比如外滩、南京路、陆家嘴、静安寺、徐家汇，或者某个行政区（黄浦、浦东、静安等）？另外如果有预算、星级或设施方面的偏好也可以告诉我。",
+  "n_tool_calls": 0,
+  "pass": false,
+  "errors": [
+   "应该追问位置，但直接搜索了"
+  ],
+  "slot_correct": 0,
+  "slot_total": 0
+ },
+ {
+  "id": 46,
+  "category": "vague",
+  "query": "找个能带宠物的",
+  "expected": {
+   "clarify": true
+  },
+  "status": "clarify",
+  "trace": [
+   {
+    "tool": "ask_clarification",
+    "args": {
+     "question": "请问您想找哪个区域的宠物友好酒店呢？可以告诉我行政区（如静安、徐汇）或地标（如外滩、迪士尼、虹桥火车站等）。"
+    }
+   }
+  ],
+  "latency": 1.02,
+  "answer": "请问您想找哪个区域的宠物友好酒店呢？可以告诉我行政区（如静安、徐汇）或地标（如外滩、迪士尼、虹桥火车站等）。",
+  "n_tool_calls": 1,
+  "pass": true,
+  "errors": [],
+  "slot_correct": 0,
+  "slot_total": 0
+ },
+ {
+  "id": 47,
+  "category": "no_result",
+  "query": "外滩附近100块以内的五星酒店",
+  "expected": {
+   "landmark": "外滩",
+   "max_price": 100,
+   "min_star": 5
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "外滩",
+     "max_price": 100,
+     "min_star": 5
+    },
+    "total_matched": 0,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND price <= ? AND star >= ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   },
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "外滩",
+     "min_star": 5
+    },
+    "total_matched": 6,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND star >= ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.96,
+  "answer": "外滩附近没有 100 元以内的五星酒店。我放宽了**价格条件**（保留“外滩 + 五星”），重新搜索后，外滩附近五星酒店最低价也在 1200 元以上。\n\n以下是外滩附近五星酒店中相对最实惠的 3 家：\n\n| 酒店 | 价格/晚 | 评分 | 距外滩 | 亮点 |\n|---|---|---|---|---|\n| 望舒外滩大酒店 | ¥1212 | 4.6 | 0.3 km | 亲子、免费停车、健身房、泳池、近地铁，离外滩最近 |\n| 栖云外滩大酒店 | ¥1320 | 4.9 | 2.8 km | 含早餐、免费停车、健身房、泳池、江景，评分最高 |\n| 望舒外滩国际酒店 | ¥1657 | 4.8 | 0.8 km | 含早餐、亲子、健身房 |\n\n如果预算确实在 100 元以内，建议改为考虑经济型酒店，或放宽星级要求；需要我按这个方向再搜一次吗？",
+  "n_tool_calls": 2,
+  "slot_correct": 3,
+  "slot_total": 3,
+  "errors": [],
+  "pass": true,
+  "relaxed": true
+ },
+ {
+  "id": 48,
+  "category": "no_result",
+  "query": "迪士尼附近有江景的酒店",
+  "expected": {
+   "landmark": "迪士尼",
+   "tags": [
+    "江景"
+   ]
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "迪士尼",
+     "tags": [
+      "江景"
+     ]
+    },
+    "total_matched": 0,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   },
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "迪士尼"
+    },
+    "total_matched": 24,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.37,
+  "answer": "迪士尼附近没有带江景标签的酒店，因此我放宽了“江景”这个条件，只按迪士尼附近来搜。以下是评分较高的几家：\n\n| 酒店 | 价格 | 评分 | 距迪士尼 | 亮点 |\n|---|---|---|---|---|\n| 海棠迪士尼臻选酒店 | ¥1003/晚 | 4.9 | 1.6 km | 4星，含早餐、商务 |\n| 栖云迪士尼精选酒店 | ¥483/晚 | 4.8 | 0.2 km | 3星，亲子、免费停车，离园区最近 |\n| 海棠迪士尼花园酒店 | ¥1154/晚 | 4.8 | 1.0 km | 4星，含早餐、免费停车、健身房 |\n\n说明：迪士尼位于浦东新区川沙一带，周边没有黄浦江江景资源，所以“江景”这个条件在迪士尼附近无法满足。如果你更看重江景，可以考虑外滩或陆家嘴一带的酒店，但那样离迪士尼会比较远。需要我帮你查一下吗？",
+  "n_tool_calls": 2,
+  "slot_correct": 2,
+  "slot_total": 2,
+  "errors": [],
+  "pass": true,
+  "relaxed": true
+ },
+ {
+  "id": 49,
+  "category": "no_result",
+  "query": "武康路评分4.9以上还带泳池的",
+  "expected": {
+   "landmark": "武康路",
+   "min_rating": 4.9,
+   "tags": [
+    "泳池"
+   ]
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "武康路",
+     "min_rating": 4.9,
+     "tags": [
+      "泳池"
+     ]
+    },
+    "total_matched": 0,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND rating >= ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   },
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "武康路",
+     "tags": [
+      "泳池"
+     ]
+    },
+    "total_matched": 6,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.94,
+  "answer": "**说明：** 武康路附近没有评分 4.9 以上的泳池酒店，我放宽了评分条件（保留「武康路 + 泳池」），以下是评分最高的几家：\n\n| 酒店 | 价格 | 评分 | 距离武康路 | 亮点 |\n|---|---|---|---|---|\n| 云舍武康路花园酒店 | ¥973/晚 | 4.5（2837条评价） | 2.2 km | 4星，泳池+健身房+免费停车+宠物友好 |\n| 半山武康路花园酒店 | ¥615/晚 | 4.5（73条评价） | 0.6 km | 4星，离武康路最近，带泳池 |\n| 拾光武康路精选酒店 | ¥391/晚 | 4.4（3339条评价） | 1.4 km | 3星，泳池+含早餐+健身房，性价比高 |\n\n**推荐理由：**\n- 想离武康路最近、评分又高 → **半山武康路花园酒店**（0.6 km，4.5分，¥615）\n- 想设施齐全、口碑稳 → **云舍武康路花园酒店**（4.5分，近3000条评价，带停车）\n- 想省钱 → **拾光武康路精选酒店**（¥391，含早餐）\n\n如果评分 4.9 是硬性要求，可以告诉我是否愿意换到其他区域（如徐家汇、静安寺）再找找。",
+  "n_tool_calls": 2,
+  "slot_correct": 3,
+  "slot_total": 3,
+  "errors": [],
+  "pass": true,
+  "relaxed": true
+ },
+ {
+  "id": 50,
+  "category": "no_result",
+  "query": "虹桥火车站附近能看江景的五星酒店",
+  "expected": {
+   "landmark": "虹桥火车站",
+   "min_star": 5,
+   "tags": [
+    "江景"
+   ]
+  },
+  "status": "answer",
+  "trace": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "虹桥火车站",
+     "min_star": 5,
+     "tags": [
+      "江景"
+     ]
+    },
+    "total_matched": 0,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND star >= ? AND (',' || tags || ',') LIKE ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   },
+   {
+    "tool": "search_hotels",
+    "args": {
+     "landmark": "虹桥火车站",
+     "min_star": 5
+    },
+    "total_matched": 1,
+    "sql": "SELECT * FROM hotels WHERE 1=1 AND landmark = ? AND star >= ? ORDER BY rating DESC, review_count DESC LIMIT 5"
+   }
+  ],
+  "latency": 2.17,
+  "answer": "虹桥火车站附近没有同时满足「五星 + 江景」的酒店，我放宽了「江景」这个条件（虹桥火车站一带本身不临黄浦江，江景酒店基本集中在外滩、陆家嘴），重新搜索后只找到 1 家五星酒店：\n\n**云舍虹桥火车站国际酒店**\n- 价格：¥2484/晚\n- 评分：4.4（2441 条评价）\n- 距离：距虹桥火车站 0.6 km\n- 理由：五星级，步行可达火车站，含早餐、健身房、亲子设施，适合赶车或短住\n\n如果你确实想看江景，建议改到外滩或陆家嘴一带找五星酒店；需要我帮你搜一下吗？",
+  "n_tool_calls": 2,
+  "slot_correct": 3,
+  "slot_total": 3,
+  "errors": [],
+  "pass": true,
+  "relaxed": true
+ }
+]

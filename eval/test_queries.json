@@ -1,0 +1,517 @@
+[
+ {
+  "id": 1,
+  "category": "simple",
+  "query": "外滩附近500以内带早餐的酒店",
+  "expected": {
+   "landmark": "外滩",
+   "max_price": 500,
+   "tags": [
+    "含早餐"
+   ]
+  }
+ },
+ {
+  "id": 2,
+  "category": "simple",
+  "query": "陆家嘴评分4.5以上的酒店",
+  "expected": {
+   "landmark": "陆家嘴",
+   "min_rating": 4.5
+  }
+ },
+ {
+  "id": 3,
+  "category": "simple",
+  "query": "静安区300到600的酒店",
+  "expected": {
+   "district": "静安",
+   "min_price": 300,
+   "max_price": 600
+  }
+ },
+ {
+  "id": 4,
+  "category": "simple",
+  "query": "徐家汇有健身房的酒店",
+  "expected": {
+   "landmark": "徐家汇",
+   "tags": [
+    "健身房"
+   ]
+  }
+ },
+ {
+  "id": 5,
+  "category": "simple",
+  "query": "人民广场附近最便宜的酒店",
+  "expected": {
+   "landmark": "人民广场",
+   "sort_by": "price_asc"
+  }
+ },
+ {
+  "id": 6,
+  "category": "simple",
+  "query": "豫园旁边四星以上的酒店",
+  "expected": {
+   "landmark": "豫园",
+   "min_star": 4
+  }
+ },
+ {
+  "id": 7,
+  "category": "simple",
+  "query": "浦东机场附近能接送机的酒店",
+  "expected": {
+   "landmark": "浦东机场",
+   "tags": [
+    "接送机"
+   ]
+  }
+ },
+ {
+  "id": 8,
+  "category": "simple",
+  "query": "虹桥火车站附近400以下的酒店",
+  "expected": {
+   "landmark": "虹桥火车站",
+   "max_price": 400
+  }
+ },
+ {
+  "id": 9,
+  "category": "simple",
+  "query": "南京路步行街的五星酒店",
+  "expected": {
+   "landmark": "南京路步行街",
+   "min_star": 5
+  }
+ },
+ {
+  "id": 10,
+  "category": "simple",
+  "query": "武康路附近可以带狗的酒店",
+  "expected": {
+   "landmark": "武康路",
+   "tags": [
+    "宠物友好"
+   ]
+  }
+ },
+ {
+  "id": 11,
+  "category": "multi",
+  "query": "外滩能看江景、有泳池，预算1500以内",
+  "expected": {
+   "landmark": "外滩",
+   "tags": [
+    "江景",
+    "泳池"
+   ],
+   "max_price": 1500
+  }
+ },
+ {
+  "id": 12,
+  "category": "multi",
+  "query": "迪士尼附近的亲子酒店，要含早，800以内",
+  "expected": {
+   "landmark": "迪士尼",
+   "tags": [
+    "亲子",
+    "含早餐"
+   ],
+   "max_price": 800
+  }
+ },
+ {
+  "id": 13,
+  "category": "multi",
+  "query": "陆家嘴商务出差，要有健身房，评分4.6以上",
+  "expected": {
+   "landmark": "陆家嘴",
+   "tags": [
+    "商务",
+    "健身房"
+   ],
+   "min_rating": 4.6
+  }
+ },
+ {
+  "id": 14,
+  "category": "multi",
+  "query": "静安寺附近，近地铁、含早餐、500以内",
+  "expected": {
+   "landmark": "静安寺",
+   "tags": [
+    "近地铁",
+    "含早餐"
+   ],
+   "max_price": 500
+  }
+ },
+ {
+  "id": 15,
+  "category": "multi",
+  "query": "虹桥机场附近，免费停车还能接送机的",
+  "expected": {
+   "landmark": "虹桥机场",
+   "tags": [
+    "免费停车",
+    "接送机"
+   ]
+  }
+ },
+ {
+  "id": 16,
+  "category": "multi",
+  "query": "黄浦区四星以上带泳池的酒店",
+  "expected": {
+   "district": "黄浦",
+   "min_star": 4,
+   "tags": [
+    "泳池"
+   ]
+  }
+ },
+ {
+  "id": 17,
+  "category": "multi",
+  "query": "浦东新区宠物友好、免费停车、600以内",
+  "expected": {
+   "district": "浦东新区",
+   "tags": [
+    "宠物友好",
+    "免费停车"
+   ],
+   "max_price": 600
+  }
+ },
+ {
+  "id": 18,
+  "category": "multi",
+  "query": "徐汇区300以内、离地铁近的酒店",
+  "expected": {
+   "district": "徐汇",
+   "max_price": 300,
+   "tags": [
+    "近地铁"
+   ]
+  }
+ },
+ {
+  "id": 19,
+  "category": "multi",
+  "query": "长宁区有健身房的商务酒店",
+  "expected": {
+   "district": "长宁",
+   "tags": [
+    "商务",
+    "健身房"
+   ]
+  }
+ },
+ {
+  "id": 20,
+  "category": "multi",
+  "query": "豫园附近含早餐、评分4.5以上，按价格从低到高",
+  "expected": {
+   "landmark": "豫园",
+   "tags": [
+    "含早餐"
+   ],
+   "min_rating": 4.5,
+   "sort_by": "price_asc"
+  }
+ },
+ {
+  "id": 21,
+  "category": "colloquial",
+  "query": "带娃去迪士尼玩两天，住哪儿好，一晚七八百以内",
+  "expected": {
+   "landmark": "迪士尼",
+   "tags": [
+    "亲子"
+   ],
+   "max_price": 800
+  }
+ },
+ {
+  "id": 22,
+  "category": "colloquial",
+  "query": "明天一早从浦东飞，想住机场旁边",
+  "expected": {
+   "landmark": "浦东机场"
+  }
+ },
+ {
+  "id": 23,
+  "category": "colloquial",
+  "query": "想在外滩看夜景，房间能看到黄浦江的",
+  "expected": {
+   "landmark": "外滩",
+   "tags": [
+    "江景"
+   ]
+  }
+ },
+ {
+  "id": 24,
+  "category": "colloquial",
+  "query": "跟同事来陆家嘴开会，要方便办公的",
+  "expected": {
+   "landmark": "陆家嘴",
+   "tags": [
+    "商务"
+   ]
+  }
+ },
+ {
+  "id": 25,
+  "category": "colloquial",
+  "query": "自驾去静安寺附近，需要能停车的地方",
+  "expected": {
+   "landmark": "静安寺",
+   "tags": [
+    "免费停车"
+   ]
+  }
+ },
+ {
+  "id": 26,
+  "category": "colloquial",
+  "query": "穷游上海，在人民广场附近找个两百块以内的",
+  "expected": {
+   "landmark": "人民广场",
+   "max_price": 200
+  }
+ },
+ {
+  "id": 27,
+  "category": "colloquial",
+  "query": "带着猫出差去徐家汇",
+  "expected": {
+   "landmark": "徐家汇",
+   "tags": [
+    "宠物友好"
+   ]
+  }
+ },
+ {
+  "id": 28,
+  "category": "colloquial",
+  "query": "坐高铁到虹桥站，第二天一早还要赶车",
+  "expected": {
+   "landmark": "虹桥火车站"
+  }
+ },
+ {
+  "id": 29,
+  "category": "colloquial",
+  "query": "想住得高档一点，南京路附近五星的",
+  "expected": {
+   "landmark": "南京路步行街",
+   "min_star": 5
+  }
+ },
+ {
+  "id": 30,
+  "category": "colloquial",
+  "query": "早上想游泳健身，陆家嘴有这种酒店吗",
+  "expected": {
+   "landmark": "陆家嘴",
+   "tags": [
+    "泳池",
+    "健身房"
+   ]
+  }
+ },
+ {
+  "id": 31,
+  "category": "colloquial",
+  "query": "外滩附近不超过一千的",
+  "expected": {
+   "landmark": "外滩",
+   "max_price": 1000
+  }
+ },
+ {
+  "id": 32,
+  "category": "colloquial",
+  "query": "预算三百，徐汇区，要含早",
+  "expected": {
+   "district": "徐汇",
+   "max_price": 300,
+   "tags": [
+    "含早餐"
+   ]
+  }
+ },
+ {
+  "id": 33,
+  "category": "colloquial",
+  "query": "虹桥机场附近最便宜的一家",
+  "expected": {
+   "landmark": "虹桥机场",
+   "sort_by": "price_asc"
+  }
+ },
+ {
+  "id": 34,
+  "category": "colloquial",
+  "query": "豫园附近能走路去地铁站的",
+  "expected": {
+   "landmark": "豫园",
+   "tags": [
+    "近地铁"
+   ]
+  }
+ },
+ {
+  "id": 35,
+  "category": "colloquial",
+  "query": "武康路附近，口碑好一点的",
+  "expected": {
+   "landmark": "武康路"
+  }
+ },
+ {
+  "id": 36,
+  "category": "sort",
+  "query": "陆家嘴离得最近的酒店",
+  "expected": {
+   "landmark": "陆家嘴",
+   "sort_by": "distance"
+  }
+ },
+ {
+  "id": 37,
+  "category": "sort",
+  "query": "静安区最贵的酒店",
+  "expected": {
+   "district": "静安",
+   "sort_by": "price_desc"
+  }
+ },
+ {
+  "id": 38,
+  "category": "sort",
+  "query": "浦东新区评分最高的酒店",
+  "expected": {
+   "district": "浦东新区",
+   "sort_by": "rating"
+  }
+ },
+ {
+  "id": 39,
+  "category": "sort",
+  "query": "人民广场附近的酒店按距离排",
+  "expected": {
+   "landmark": "人民广场",
+   "sort_by": "distance"
+  }
+ },
+ {
+  "id": 40,
+  "category": "sort",
+  "query": "外滩附近的酒店从便宜到贵排",
+  "expected": {
+   "landmark": "外滩",
+   "sort_by": "price_asc"
+  }
+ },
+ {
+  "id": 41,
+  "category": "vague",
+  "query": "帮我订个酒店",
+  "expected": {
+   "clarify": true
+  }
+ },
+ {
+  "id": 42,
+  "category": "vague",
+  "query": "有没有便宜点的酒店",
+  "expected": {
+   "clarify": true
+  }
+ },
+ {
+  "id": 43,
+  "category": "vague",
+  "query": "推荐一个含早餐的酒店",
+  "expected": {
+   "clarify": true
+  }
+ },
+ {
+  "id": 44,
+  "category": "vague",
+  "query": "我想住好一点的",
+  "expected": {
+   "clarify": true
+  }
+ },
+ {
+  "id": 45,
+  "category": "vague",
+  "query": "上海酒店推荐",
+  "expected": {
+   "clarify": true
+  }
+ },
+ {
+  "id": 46,
+  "category": "vague",
+  "query": "找个能带宠物的",
+  "expected": {
+   "clarify": true
+  }
+ },
+ {
+  "id": 47,
+  "category": "no_result",
+  "query": "外滩附近100块以内的五星酒店",
+  "expected": {
+   "landmark": "外滩",
+   "max_price": 100,
+   "min_star": 5
+  }
+ },
+ {
+  "id": 48,
+  "category": "no_result",
+  "query": "迪士尼附近有江景的酒店",
+  "expected": {
+   "landmark": "迪士尼",
+   "tags": [
+    "江景"
+   ]
+  }
+ },
+ {
+  "id": 49,
+  "category": "no_result",
+  "query": "武康路评分4.9以上还带泳池的",
+  "expected": {
+   "landmark": "武康路",
+   "min_rating": 4.9,
+   "tags": [
+    "泳池"
+   ]
+  }
+ },
+ {
+  "id": 50,
+  "category": "no_result",
+  "query": "虹桥火车站附近能看江景的五星酒店",
+  "expected": {
+   "landmark": "虹桥火车站",
+   "min_star": 5,
+   "tags": [
+    "江景"
+   ]
+  }
+ }
+]
